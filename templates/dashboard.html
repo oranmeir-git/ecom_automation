@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form method="POST" action="">
+        <label for="user_query">what the bot should seek ? </label>
+        <input type="text" name="search_term" id="user_query" placeholder="Enter search term...">
+        <input type="submit" name="submit_button" id="Run Bot">
+    </form>
+    {% if screenshot %}
+    <h2>Order Proof:</h2>
+    <img src="{{ screenshot }}" width="500">
+    {% endif %}
+
+    <h2>Results:</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 15px;">
+        {% for p in products %}
+        <div style="border: 1px solid #ddd; padding: 10px; width: 180px;">
+            <img src="{{ p.product_image }}" width="100%">
+            <p><strong>{{ p.title }}</strong></p>
+            <p>{{ p.currency }}{{ p.price }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>
