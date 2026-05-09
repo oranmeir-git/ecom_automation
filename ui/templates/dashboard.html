@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head><title>Bot Dashboard</title></head>
+<body>
+    <h1>אוטומציית רכישה</h1>
+    <form action="/search" method="POST">
+        <input type="text" name="search_term" placeholder="מה לחפש?">
+        <input type="number" name="max_price" placeholder="מחיר מקסימלי">
+        <button type="submit">הפעל בוט</button>
+    </form>
+
+    {% if status_messages %}
+        <div><h3>סטטוס:</h3><ul>{% for m in status_messages %}<li>{{m}}</li>{% endfor %}</ul></div>
+    {% endif %}
+
+    {% if products %}
+<div style="display:flex; flex-wrap: wrap; gap:15px;">
+    {% for p in products %}
+    <div style="border:1px solid #ccc; padding:15px; width: 200px; text-align: center;">
+        <img src="{{ p.img_src }}" width="100%" style="border-radius: 8px;">
+        
+        <p><strong>{{ p.name }}</strong></p>
+        <p style="color: green;">{{ p.price }}</p>
+        
+        <form action="/checkout_form" method="POST">
+            <input type="hidden" name="product_index" value="{{ loop.index0 }}">
+            <button type="submit" style="cursor:pointer;">Buy Now</button>
+        </form>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+    {% if show_checkout_form %}
+    <form action="/process_purchase" method="POST">
+
+        <h3>פרטי משלוח:</h3>
+        <input type="hidden" name="product_index" value="{{ selected_index }}">
+        <input type="text" name="full_name" placeholder="שם מלא" required>
+        <input type="text" name="address" placeholder="כתובת" required>
+        <button type="submit">בצע רכישה סופית</button>
+    </form>
+    {% endif %}
+
+    {% if screenshot %}<img src="{{ screenshot }}" width="400">{% endif %}
+    {% if trace_steps %}
+<div style="background: #2b2b2b; color: #00ff00; padding: 15px; margin: 20px 0; border-radius: 5px; direction: ltr; text-align: left; font-family: monospace;">
+    <h3 style="color: white; margin-top: 0;">🤖 Bot Execution Trace:</h3>
+    <ul style="list-style-type: none; padding: 0;">
+        {% for step in trace_steps %}<li>> {{ step }}</li>{% endfor %}
+    </ul>
+</div>
+{% endif %}
+</body>
+</html>
