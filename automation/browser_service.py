@@ -77,7 +77,8 @@ def search(driver, query):
         )
         search_box.clear()
         search_box.send_keys(query)
-        driver.find_element(By.ID, "submit_search").click()
+        button = driver.find_element(By.ID, "submit_search")
+        driver.execute_script("arguments[0].click();", button)
 
         WebDriverWait(driver, 10).until(
             EC.presence_of_element_located((By.CLASS_NAME, "single-products"))
